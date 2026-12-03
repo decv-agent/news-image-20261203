@@ -13,7 +13,7 @@ SS = 2  # supersample factor
 def card(d, x, y, w, h, st, big=False):
     s = SS
     d.rectangle([x, y, x + w, y + h], fill=R.CARD, outline=R.LINE, width=2 * s)
-    art_h = int(h * (0.30 if big else 0.30))
+    art_h = int(h * (0.32 if big else 0.30))
     SCENES[st["scene"]](d, [x + 3 * s, y + 3 * s, x + w - 3 * s, y + art_h])
     R.num_badge(d, x + 8 * s, y + 8 * s, st["n"], r=(13 if big else 11) * s)
     # banner (scaled inline; render.banner is 1x)
@@ -29,20 +29,20 @@ def card(d, x, y, w, h, st, big=False):
            st["field"].upper()), "sans", (12 if big else 10) * s,
            fill=region_col)
     ty += (18 if big else 15) * s
-    hs = (24 if big else 16) * s
+    hs = (24.5 if big else 16) * s
     lines = R.wrap(d, st["headline"], "serif", hs, w - 20 * s)
     ty = R.text_lines(d, x + 10 * s, ty, lines, "serif", hs,
                       leading=hs + 4 * s, max_lines=2)
     ty += 3 * s
-    ds = (12.5 if big else 10) * s
+    ds = (11.5 if big else 9.8) * s
     dlines = R.wrap(d, st["dek"], "sans", ds, w - 20 * s)
     ty = R.text_lines(d, x + 10 * s, ty, dlines, "sans", ds,
-                      fill=(52, 50, 48), leading=ds + 3.5 * s, max_lines=3 if big else 2)
+                      fill=(52, 50, 48), leading=ds + 2.5 * s, max_lines=3 if big else 2)
     if big and st.get("why"):
         ty += 1 * s
-        wlines = R.wrap(d, st["why"], "sans", 11 * s, w - 20 * s)
-        ty = R.text_lines(d, x + 10 * s, ty, wlines, "sans", 11 * s,
-                          fill=R.GREY, leading=14 * s, max_lines=1)
+        wlines = R.wrap(d, st["why"], "sans", 10.5 * s, w - 20 * s)
+        ty = R.text_lines(d, x + 10 * s, ty, wlines, "sans", 10.5 * s,
+                          fill=R.GREY, leading=13 * s, max_lines=1)
     fy = y + h - 21 * s
     R.text(d, (x + 10 * s, fy + 2 * s), st["src"], "sans",
            (10 if big else 8.5) * s, fill=R.GREY)
