@@ -36,6 +36,7 @@ HEROES = [
          dek="Thursday's Oasis-mall strike kills 4 (Reuters) to 5 "
              "(CNN-AP), 7+ wounded. Wed: 24–25 dead; German embassy "
              "and Opera hit.",
+         why="WHY IT MATTERS: a second day of strikes on the capital.",
          src="REUTERS · BBC · AFP"),
     dict(n=2, place="BEIJING", region="EAST ASIA", field="Diplomacy",
          cert="CONFIRMED", scene="kim", banner="FIRST SINCE 1982",
@@ -43,6 +44,7 @@ HEROES = [
          dek="North Korea's first state visit to China in 44 years "
              "closes Thursday: summit Tue, tea with Xi Wed, Tianjin "
              "Thu. Beijing: 'already ended'.",
+         why="WHY IT MATTERS: Beijing–Pyongyang axis tightens.",
          src="XINHUA · YONHAP · REUTERS"),
     dict(n=3, place="OFF MAURITANIA", region="AFRICA", field="Migration",
          cert="REPORTED", scene="boat", banner="224 FEARED · 4 CONFIRMED",
@@ -50,6 +52,7 @@ HEROES = [
          dek="176 survivors reached Nouadhibou; only 4 deaths are "
              "recorded, but 224 are missing after food ran out at "
              "sea — among the year's deadliest crossings.",
+         why="WHY IT MATTERS: the Atlantic route's deadliest year.",
          src="IOM · BBC · AFP"),
 ]
 
@@ -123,8 +126,7 @@ PINS = [
     (10, -20.0, 5.0),
 ]
 
-MAP_NOTE = ("Pin 10 tonight flies by Earth, west of Africa. Pin 4 (climate) "
-            "is global and not pinned.")
+MAP_NOTE = "Pin 10 flies by Earth tonight. Pin 4 is global."
 
 BRIEFS = [
     (14, "Beirut (1 Dec): UN finds grounds Israel committed war crimes "
@@ -158,6 +160,14 @@ BRIEFS = [
          "— CA · ESPNcricinfo"),
     (29, "Cape Town (2 Dec): police confirm 122 bodies in a funeral-"
          "fraud probe; finds began 20 Nov — BBC · SAPS"),
+    (30, "Niger State: bandits kill 40+, hundreds missing — wires"),
+    (31, "South Kivu (30 Nov): rebels advance; Sange held — Reuters"),
+    (32, "London (2 Dec): Parliament bans camera wearables — BBC"),
+    (33, "Warsaw: Tusk accuses predecessors over Pegasus — AP"),
+    (34, "US air (2 Dec): FAA fault contested; $50.1bn — AP"),
+    (35, "Syria eligible for US arms aid — Reuters"),
+    (36, "Damascus (2 Dec): general sent to France, Sarin — AFP"),
+    (37, "UN marks Day of Persons with Disabilities — UN"),
 ]
 
 DATE_CHECK = (

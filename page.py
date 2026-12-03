@@ -13,7 +13,7 @@ SS = 2  # supersample factor
 def card(d, x, y, w, h, st, big=False):
     s = SS
     d.rectangle([x, y, x + w, y + h], fill=R.CARD, outline=R.LINE, width=2 * s)
-    art_h = int(h * (0.34 if big else 0.32))
+    art_h = int(h * (0.30 if big else 0.30))
     SCENES[st["scene"]](d, [x + 3 * s, y + 3 * s, x + w - 3 * s, y + art_h])
     R.num_badge(d, x + 8 * s, y + 8 * s, st["n"], r=(13 if big else 11) * s)
     # banner (scaled inline; render.banner is 1x)
@@ -29,7 +29,7 @@ def card(d, x, y, w, h, st, big=False):
            st["field"].upper()), "sans", (12 if big else 10) * s,
            fill=region_col)
     ty += (18 if big else 15) * s
-    hs = (24 if big else 15) * s
+    hs = (24 if big else 16) * s
     lines = R.wrap(d, st["headline"], "serif", hs, w - 20 * s)
     ty = R.text_lines(d, x + 10 * s, ty, lines, "serif", hs,
                       leading=hs + 4 * s, max_lines=2)
@@ -38,7 +38,12 @@ def card(d, x, y, w, h, st, big=False):
     dlines = R.wrap(d, st["dek"], "sans", ds, w - 20 * s)
     ty = R.text_lines(d, x + 10 * s, ty, dlines, "sans", ds,
                       fill=(52, 50, 48), leading=ds + 3.5 * s, max_lines=3 if big else 2)
-    fy = y + h - 24 * s
+    if big and st.get("why"):
+        ty += 1 * s
+        wlines = R.wrap(d, st["why"], "sans", 11 * s, w - 20 * s)
+        ty = R.text_lines(d, x + 10 * s, ty, wlines, "sans", 11 * s,
+                          fill=R.GREY, leading=14 * s, max_lines=1)
+    fy = y + h - 21 * s
     R.text(d, (x + 10 * s, fy + 2 * s), st["src"], "sans",
            (10 if big else 8.5) * s, fill=R.GREY)
     label = st["cert"]
@@ -151,13 +156,13 @@ def build():
         tx += (lw + d.textlength(txt, font=R.font("sans", 10 * SS))) / SS + 16
 
     # ---- heroes ----
-    hy, hh = 180, 232
+    hy, hh = 180, 240
     hw = (1024 - 28 - 16) // 3
     for i, st in enumerate(S.HEROES):
         card(d, X(14 + i * (hw + 8)), X(hy), X(hw), X(hh), st, big=True)
 
     # ---- mediums: two rows of five ----
-    my, mh = 418, 164
+    my, mh = 426, 158
     mw = (1024 - 28 - 32) // 5
     for i, st in enumerate(S.MEDIUMS):
         row, col = divmod(i, 5)
@@ -165,30 +170,30 @@ def build():
              X(mh), st, big=False)
 
     # ---- map + briefs ----
-    by = 758
+    by = 752
     R.text(d, (X(14), X(by)), "THE DAY ON THE MAP", "sans", 12 * SS,
            fill=R.NAVY)
     R.text(d, (X(14), X(by + 14)), "12 PINS · 1 GLOBAL STORY", "sans",
            9.5 * SS, fill=R.GREY)
-    world_map(d, X(14), X(by + 28), X(300), X(150), S.PINS)
+    world_map(d, X(14), X(by + 28), X(280), X(140), S.PINS)
     _mn = R.wrap(d, S.MAP_NOTE, "sans", 9.5 * SS, X(296))
-    R.text_lines(d, X(14), X(by + 182), _mn, "sans", 9.5 * SS, fill=R.GREY,
+    R.text_lines(d, X(14), X(by + 172), _mn, "sans", 9.5 * SS, fill=R.GREY,
                  leading=11.5 * SS, max_lines=2)
 
-    R.text(d, (X(330), X(by)), "ALSO ON THURSDAY 3 DECEMBER", "sans", 12 * SS,
+    R.text(d, (X(308), X(by)), "ALSO ON THURSDAY 3 DECEMBER", "sans", 12 * SS,
            fill=R.NAVY)
     R.text(d, (X(1010), X(by)), "%d MORE STORIES" % len(S.BRIEFS), "sans",
            9.5 * SS, fill=R.GREY, anchor="ra")
-    cols = [S.BRIEFS[:8], S.BRIEFS[8:]]
+    cols = [S.BRIEFS[:8], S.BRIEFS[8:16], S.BRIEFS[16:]]
     for ci, col in enumerate(cols):
-        cx = 330 + ci * 340
+        cx = 308 + ci * 238
         cy = by + 20
         for n, txt in col:
             R.text(d, (X(cx), X(cy)), str(n), "sans", 9.5 * SS, fill=R.RED)
-            lines = R.wrap(d, txt, "sans", 9 * SS, X(312))
-            cy2 = R.text_lines(d, X(cx + 22), X(cy), lines, "sans", 9 * SS,
-                               leading=10.5 * SS, max_lines=2)
-            cy = cy2 / SS + 1.5
+            lines = R.wrap(d, txt, "sans", 8.5 * SS, X(208))
+            cy2 = R.text_lines(d, X(cx + 20), X(cy), lines, "sans", 8.5 * SS,
+                               leading=9.5 * SS, max_lines=2)
+            cy = cy2 / SS + 1
 
     # ---- date check ----
     dy = 938
